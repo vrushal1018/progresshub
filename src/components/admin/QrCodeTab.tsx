@@ -9,6 +9,7 @@ import {
   Maximize2,
   X,
   RefreshCw,
+  PictureInPicture2,
 } from "lucide-react";
 import { useToast } from "@/components/Toast";
 
@@ -63,6 +64,38 @@ export default function QrCodeTab() {
 
   const downloadHref = `/api/qr?format=png&url=${encodeURIComponent(targetUrl)}`;
 
+  function openCornerPopup() {
+    if (!dataUrl) return;
+    const w = window.open(
+      "",
+      "ProgressHubQR",
+      "popup=yes,width=270,height=320,left=20,top=20"
+    );
+    if (!w) {
+      showToast("Allow pop-ups for this site to open the corner window", "info");
+      return;
+    }
+    w.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <title>ProgressHub QR</title>
+  <style>
+    body { margin:0; font-family: system-ui, sans-serif; background:#0f172a; color:#fff; display:flex; align-items:center; justify-content:center; height:100vh; text-align:center; }
+    .card { background:#fff; color:#0f172a; padding:14px; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+    img { width:200px; height:200px; display:block; margin:0 auto; }
+    .label { font-size:12px; font-weight:700; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="${dataUrl}" alt="ProgressHub QR" />
+    <div class="label">Scan for Live Progress</div>
+  </div>
+</body>
+</html>`);
+    w.document.close();
+  }
+
   return (
     <>
       <div className="max-w-3xl bg-white rounded-2xl border border-slate-200 p-8 shadow-xs space-y-6">
@@ -77,14 +110,24 @@ export default function QrCodeTab() {
             </p>
           </div>
 
-          <button
-            onClick={() => setDisplayMode(true)}
-            disabled={loading || !dataUrl}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition cursor-pointer disabled:opacity-50 shrink-0"
-          >
-            <Maximize2 className="w-4 h-4" />
-            Full-Screen Display
-          </button>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button
+              onClick={openCornerPopup}
+              disabled={loading || !dataUrl}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50"
+            >
+              <PictureInPicture2 className="w-4 h-4" />
+              Corner Pop-out
+            </button>
+            <button
+              onClick={() => setDisplayMode(true)}
+              disabled={loading || !dataUrl}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition cursor-pointer disabled:opacity-50"
+            >
+              <Maximize2 className="w-4 h-4" />
+              Full-Screen Display
+            </button>
+          </div>
         </div>
 
         {loading ? (
