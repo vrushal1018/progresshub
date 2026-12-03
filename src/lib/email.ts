@@ -139,30 +139,30 @@ function buildHtmlEmail(params: {
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f1f5f9; padding: 32px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 580px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 580px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08); border: 1px solid #dbeafe;">
           <tr>
-            <td style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 28px 32px;">
-              <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px;">
+            <td bgcolor="#2563eb" style="background-color: #2563eb; background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); padding: 28px 32px;">
+              <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #dbeafe; margin-bottom: 6px;">
                 ProgressHub
               </div>
-              <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #ffffff;">
+              <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #ffffff; line-height: 1.3;">
                 ${escapeHtml(params.ownerName)}&apos;s ProgressHub
               </h1>
             </td>
           </tr>
           <tr>
-            <td style="padding: 32px;">
+            <td style="padding: 32px; background-color: #ffffff;">
               ${paragraphs}
               <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e8f0;">
-                <a href="${escapeHtml(params.profileUrl)}" style="display: inline-block; background-color: #0f172a; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 22px; border-radius: 10px;">
-                  View ${escapeHtml(params.ownerName)}'s Live Progress
+                <a href="${escapeHtml(params.profileUrl)}" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 10px;">
+                  View ${escapeHtml(params.ownerName)}&apos;s Live Progress
                 </a>
               </div>
             </td>
           </tr>
           <tr>
-            <td style="background-color: #f8fafc; padding: 18px 32px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
-              Sent from ${escapeHtml(params.ownerName)}'s ProgressHub.
+            <td bgcolor="#eff6ff" style="background-color: #eff6ff; padding: 18px 32px; border-top: 1px solid #dbeafe; font-size: 12px; color: #1e40af;">
+              Sent from ${escapeHtml(params.ownerName)}&apos;s ProgressHub.
             </td>
           </tr>
         </table>
