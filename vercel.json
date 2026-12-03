@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/sessions/check-inactive",
+      "schedule": "* * * * *"
+    }
+  ]
+}
